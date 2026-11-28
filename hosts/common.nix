@@ -61,7 +61,6 @@
 
 	environment.systemPackages = with pkgs;
 	[
-		kdePackages.ark
 		kdePackages.gwenview
 		kdePackages.kate
 		kdePackages.okular
@@ -185,7 +184,7 @@
 	my.kde-partition-manager.enable = true;
 	my.kitty.enable = true;
 	my.easyeffects.enable = true;
-	my.dolphin.enable = true;
+	my.luciole.enable = true;
 	my.r2modman.enable = true;
 	my.piper-git.enable = true;
 	my.steam.enable = true;

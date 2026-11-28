@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
 
 config =
@@ -14,15 +14,14 @@ config =
 				default =
 				[
 					"umbriel"
-					"kde"
 					"gtk"
 				];
-				"org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+				"org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
 			};
 		};
 		extraPortals = with pkgs;
 		[
-			kdePackages.xdg-desktop-portal-kde
+			inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 			xdg-desktop-portal-gtk
 		];
 	};

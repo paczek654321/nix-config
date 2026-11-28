@@ -39,6 +39,12 @@ inputs =
     	inputs.nixpkgs.follows = "nixpkgs";
     };
 
+	luciole =
+	{
+    	url = "github:noctalia-dev/luciole";
+    	inputs.nixpkgs.follows = "nixpkgs";
+    };
+
 	millennium =
 	{
     	url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
