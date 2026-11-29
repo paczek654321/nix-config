@@ -101,6 +101,8 @@ config =
 				};
 
 				output = config.my.umbriel.output;
+
+				general.show_cheatsheet = false;
 			};
 		};
 	};
