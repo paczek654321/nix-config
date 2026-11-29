@@ -32,8 +32,9 @@
 		};
 	};
 
-	my.platform-theme = lib.mkDefault
+	my.NoctaliaIconTheme =
 	{
+		enable = true;
 		icon_theme = "BeautySolar";
 		icon_theme_pkg = pkgs.beauty-solar;
 	};

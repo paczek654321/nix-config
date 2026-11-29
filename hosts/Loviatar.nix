@@ -53,8 +53,9 @@
 		};
 	};
 
-	my.platform-theme = lib.mkDefault
+	my.NoctaliaIconTheme =
 	{
+		enable = true;
 		icon_theme = "Sours-Full-Color";
 		icon_theme_pkg = pkgs.sours-full-color;
 	};

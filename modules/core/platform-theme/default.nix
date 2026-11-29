@@ -36,7 +36,7 @@ options.my.platform-theme =
     };
 	icon_theme_pkg = lib.mkOption
 	{
-		type = lib.types.package;
+		type = lib.types.nullOr lib.types.package;
 		description = "Icon theme package";
     };
 	qt_colorscheme_path = lib.mkOption

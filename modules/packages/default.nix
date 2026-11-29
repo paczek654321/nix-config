@@ -80,6 +80,7 @@ nixpkgs.overlays =
 		sours-full-color = final.callPackage ./_sours-full-color.nix {};
 		beauty-solar = final.callPackage ./_beauty-solar.nix {};
 		soundux = final.callPackage ./_soundux.nix {};
+		recolor-icons = final.callPackage ./_recolor-icons.nix {};
 	})
 ];
 
