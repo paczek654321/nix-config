@@ -42,8 +42,7 @@ config =
 
 		wallpaper =
 		{
-			directory = "/data";
-			default.path = "/data/wallpaper.png";
+			directory = "/data/wallpapers";
 		};
 	};
 };
