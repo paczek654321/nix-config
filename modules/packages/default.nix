@@ -76,6 +76,23 @@ nixpkgs.overlays =
 			'';
 		};
 
+		beauty-soline = final.callPackage ./_merge-icons.nix
+		{
+			name = "BeautySoline";
+
+			themes =
+			[
+				{
+					package = final.beauty-solar;
+					name = "BeautySolar";
+				}
+				{
+					package = final.beauty-line-icon-theme;
+					name = "BeautyLine";
+				}
+			];
+		};
+
 		cool-dark-icons = final.callPackage ./_cool-dark-icons.nix {};
 		sours-full-color = final.callPackage ./_sours-full-color.nix {};
 		beauty-solar = final.callPackage ./_beauty-solar.nix {};

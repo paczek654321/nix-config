@@ -205,6 +205,13 @@
 		cursor_pkg = pkgs.kdePackages.breeze;
 	};
 
+	my.NoctaliaIconTheme = lib.mkDefault
+	{
+		enable = true;
+		icon_theme = "BeautySoline";
+		icon_theme_pkg = pkgs.beauty-soline;
+	};
+
 	my.noctalia-greeter.enable = true;
 
 	home-manager.backupFileExtension = "hm-backup";

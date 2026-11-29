@@ -56,8 +56,8 @@
 	my.NoctaliaIconTheme =
 	{
 		enable = true;
-		icon_theme = "Sours-Full-Color";
-		icon_theme_pkg = pkgs.sours-full-color;
+		icon_theme = "BeautySoline";
+		icon_theme_pkg = pkgs.beauty-soline;
 	};
 	
 	my.symlinks =

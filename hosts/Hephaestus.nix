@@ -32,13 +32,6 @@
 		};
 	};
 
-	my.NoctaliaIconTheme =
-	{
-		enable = true;
-		icon_theme = "BeautySolar";
-		icon_theme_pkg = pkgs.beauty-solar;
-	};
-
 	my.symlinks =
 	[
 		{
