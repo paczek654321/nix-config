@@ -205,7 +205,7 @@
 		cursor_pkg = pkgs.kdePackages.breeze;
 	};
 
-	services.displayManager.ly.enable = true;
+	my.noctalia-greeter.enable = true;
 
 	home-manager.backupFileExtension = "hm-backup";
 	home-manager.overwriteBackup = true;
