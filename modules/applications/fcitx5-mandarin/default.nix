@@ -28,7 +28,7 @@ config = lib.mkIf config.my.fcitx5-mandarin.enable
 
 				settings =
 				{
-					globalOptions."Hotkey/EnumerateGroupForwardKeys" = { "#0" = "Super+space"; };
+					globalOptions."Hotkey" = { "TriggerKeys" = ""; };
 
 					addons =
 					{
@@ -41,7 +41,7 @@ config = lib.mkIf config.my.fcitx5-mandarin.enable
 
 					inputMethod =
 					{
-						GroupOrder."0" = "Default";
+						GroupOrder."0" = "Default";	
 
 						"Groups/0" =
 						{
