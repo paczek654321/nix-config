@@ -23,7 +23,11 @@ in
 		home-manager.users."${username}".programs.git =
 		{
 			enable = true;
-			settings.credential.helper = "store";
+			settings.credential =
+			{
+				helper = "store";
+				username = config.my.git.settings.user.name;
+			};
 		};
 		
 		my.gpg.enable = true;
