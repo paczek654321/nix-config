@@ -13,7 +13,7 @@ config =
 		shell =
 		{
 			avatar_path = "/data/other/pics/av&ico/av.png";
-			font_family = "Adwaita Sans";
+			font_family = config.my.platform-theme.default_font;
 			settings_window_translucent = true;
 			launcher =
 			{

@@ -24,10 +24,15 @@ options.my.platform-theme =
 		type = lib.types.str;
 		description = "Monospace font";
     };
-	font_pkg = lib.mkOption
+	default_font_pkg = lib.mkOption
 	{
-		type = lib.types.package;
-		description = "Font package";
+		type = lib.types.nullOr lib.types.package;
+		description = "Normal font package";
+    };
+	monospace_font_pkg = lib.mkOption
+	{
+		type = lib.types.nullOr lib.types.package;
+		description = "Normal font package";
     };
 	icon_theme = lib.mkOption
 	{
@@ -60,6 +65,11 @@ config = lib.mkIf config.my.platform-theme.enableGUIToolkitTheming
 {
 	home-manager.users."${username}" =
 	{
+		home.packages = lib.mkIf (cfg.monospace_font_pkg != null)
+		[
+			cfg.monospace_font_pkg
+		];
+
 		home.pointerCursor =
 		{
 			enable = true;
@@ -117,7 +127,7 @@ config = lib.mkIf config.my.platform-theme.enableGUIToolkitTheming
 			{
 				name = cfg.default_font;
 				size = cfg.font_size;
-				package = cfg.font_pkg;
+				package = cfg.default_font_pkg;
 			};
 
 			gtk4.theme = config.home-manager.users."${username}".gtk.theme;

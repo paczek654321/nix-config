@@ -198,8 +198,9 @@
 		enableGUIToolkitTheming = true;
 		font_size = 11;
 		default_font = "Adwaita Sans";
-		monospace_font = "Adwaita Mono";
-		font_pkg = pkgs.adwaita-fonts;
+		monospace_font = "Jetbrains Mono";
+		default_font_pkg = pkgs.adwaita-fonts;
+		monospace_font_pkg = pkgs.jetbrains-mono;
 		qt_colorscheme_path = "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";
 		cursor_name = "breeze_cursors";
 		cursor_pkg = pkgs.kdePackages.breeze;
