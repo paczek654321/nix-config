@@ -176,6 +176,23 @@
 		};
 	};
 
+	my.syncthing =
+	{
+		enable = true;
+		
+		devices = lib.attrsets.filterAttrs (name: value: name != config.networking.hostName)
+		{
+			"Pixel8".id = "3TXL52W-B7QLXDK-S7LGC4T-IDQXCIT-JNCUD2U-B52YKM2-TCTLQ3U-QLMHYAJ";
+			"Loviatar".id = "SARJ757-5EDPUFQ-5X2MXL4-6HNEL3G-4T7HUAX-G4JDJOI-WMVPOKO-3BNEYQY";
+			"Hephaestus".id = "UJYHBS4-VPETLAH-UMJMLG4-53TPREN-R5BVUUK-75IBTAN-KFHOZOL-7SS3RAV";
+		};
+		
+		folders =
+		{
+			"Obsidian".path = "/data/other/obsidian";
+		};
+	};
+
 	my.brave.enable = true;
 	my.vesktop.enable = true;
 	my.godot.enable = true;
@@ -188,7 +205,6 @@
 	my.r2modman.enable = true;
 	my.piper-git.enable = true;
 	my.steam.enable = true;
-	my.syncthing.enable = true;
 	my.hyprpicker.enable = true;
 	my.fcitx5-mandarin.enable = true;
 	
