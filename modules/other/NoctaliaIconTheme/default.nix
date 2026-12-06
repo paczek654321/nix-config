@@ -4,8 +4,6 @@ let
 
 	recolor-icons = "${pkgs.recolor-icons}/bin/recolor-icons";
 	icons-path = "${cfg.icon_theme_pkg}/share/icons/${cfg.icon_theme}";
-
-	empty = pkgs.writeText "empty" "";
 in
 {
 
@@ -30,9 +28,9 @@ config = lib.mkIf config.my.NoctaliaIconTheme.enable
 {
 	home-manager.users."${config.my.user.username}".programs.noctalia.settings.theme.templates.user.NoctaliaIconTheme =
 	{
-		input_path = empty;
-		output_path = empty;
-		pre_hook =
+		input_path = "/dev/null";
+		output_path = "/dev/null";
+		post_hook =
 		''
 			rm -fr "$HOME/.local/share/icons/Noctalia"
 			${recolor-icons} "{{ colors.primary.default.hex }}" "${icons-path}" "$HOME/.local/share/icons/Noctalia"

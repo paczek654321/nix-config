@@ -34,7 +34,6 @@ let
 			process_device
 		done < <(get_devices)
 	'';
-	empty = pkgs.writeText "empty" "";
 in
 {
 
@@ -42,9 +41,9 @@ config = lib.mkIf config.my.piper-git.enable
 {
 	home-manager.users."${config.my.user.username}".programs.noctalia.settings.theme.templates.user.ratbagd =
 	{
-		input_path = empty;
-		output_path = empty;
-		pre_hook = "${script}/bin/set-ratbag-colors {{ colors.primary.default.hex_stripped | saturate 100 }}";
+		input_path = "/dev/null";
+		output_path = "/dev/null";
+		post_hook = "${script}/bin/set-ratbag-colors {{ colors.primary.default.hex_stripped | saturate 100 }}";
 	};
 };
 
