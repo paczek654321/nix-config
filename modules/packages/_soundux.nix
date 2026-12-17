@@ -5,9 +5,9 @@ pkgs.stdenv.mkDerivation
 
 	src = pkgs.fetchgit
 	{
-		url = "https://github.com/Soundux/Soundux.git";
-		rev = "refs/pull/747/head";
-		hash = "sha256-MdTIENw0gs7A5LlDIYgogyfb11Ppyoim7bkI9Q2tqiY=";
+		url = "https://github.com/paczek654321/Soundux.git";
+		rev = "8e72bf4ed7a78a25c02a7062b8dd5d1a002d201a";
+		hash = "sha256-C6nY5N7W5rhlu+U5d6H97rtWGxW6VdP6rNyxi5DfIzQ=";
 	};
 
 	nativeBuildInputs = with pkgs;
@@ -27,12 +27,14 @@ pkgs.stdenv.mkDerivation
 		libayatana-appindicator
 		tl-expected
 		openssl
+		wayland-scanner
 	];
 
 	cmakeFlags =
 	[
 		"-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 		"-DFETCHCONTENT_SOURCE_DIR_EXPECTED=${pkgs.tl-expected.src}"
+		"-DNFD_PORTAL=ON"
 	];
 
 	installPhase =
