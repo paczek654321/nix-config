@@ -5,8 +5,6 @@ options.my.steam.enable = lib.mkEnableOption "Enable Steam";
 
 config = lib.mkIf config.my.steam.enable
 {
-	nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-
 	my.symlinks =
 	[
 		{
@@ -26,7 +24,7 @@ config = lib.mkIf config.my.steam.enable
 	programs.steam =
 	{
 		enable = true;
-		package = pkgs.millennium-steam;
+		package = pkgs.steamWithMillennium;
 		extraCompatPackages = [ pkgs.proton-ge-bin ];
 	};
 };
