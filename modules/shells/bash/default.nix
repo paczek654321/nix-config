@@ -36,6 +36,7 @@ in
 					grep = "grep --color=auto";
 					
 					rebuild = "sudo nixos-rebuild switch --flake /data/.nixos#$(hostname)";
+					rebuild-slow = "rebuild --option max-jobs 1";
 					cleanup = "sudo nix-collect-garbage -d; nix store optimise";
 					update = "nix flake update --flake /data/.nixos";
 				};
