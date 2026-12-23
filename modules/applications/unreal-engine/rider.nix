@@ -1,22 +1,13 @@
 { lib, config, pkgs, unrealFHS, ... }:
 {
 
-options.my.unreal-engine.IDE.rider = lib.mkEnableOption "Install Rider for UE5";
-
-config = lib.mkIf config.my.unreal-engine.IDE.rider
+config = lib.mkIf (config.my.unreal-engine.enable && config.my.rider.enable)
 {
-	environment.systemPackages =
-	[
-		pkgs.jetbrains.rider-icons
-		(pkgs.makeDesktopItem
-		{
-			name = "Rider (Unreal Engine)";
-			desktopName = "Rider (Unreal Engine)";
-			exec = "${unrealFHS}/bin/unreal-env -c ${pkgs.jetbrains.rider}/bin/rider";
-			icon = "rider";
-			categories = [ "Development" ];
-		})
-	];
+	my.rider.wrappers =
+	[{
+		name = "Rider (Unreal Engine)";
+		wrapper = "${unrealFHS}/bin/unreal-env -c";
+	}];
 };
 
 }

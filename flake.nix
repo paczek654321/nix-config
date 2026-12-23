@@ -6,6 +6,7 @@ inputs =
 {
 	nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 	nixpkgs-git.url = "github:nixos/nixpkgs/master";
+	nixpkgs-rider.url = "github:nixos/nixpkgs/6e0c3e037a36e21418df840e0688b4d235c1645c";
 
 	import-tree.url = "github:denful/import-tree";
 
@@ -66,7 +67,12 @@ let
 		inherit system;
 		config.allowUnfree = true;
   	};
-	specialArgs = { inherit self inputs pkgsGit; };
+	pkgsRider = import inputs.nixpkgs-rider
+	{
+		inherit system;
+		config.allowUnfree = true;
+  	};
+	specialArgs = { inherit self inputs pkgsGit pkgsRider; };
 in
 {
 	nixosConfigurations.Hephaestus = nixpkgs.lib.nixosSystem

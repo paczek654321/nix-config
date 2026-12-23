@@ -1,4 +1,4 @@
-{ pkgsGit, inputs, ... }:
+{ inputs, ... }:
 {
 
 nixpkgs.overlays = 
@@ -66,15 +66,6 @@ nixpkgs.overlays =
   					"$out/opt/unityhub/unityhub"
 			'';
 		});
-		
-		jetbrains = prev.jetbrains //
-		{
-			rider = pkgsGit.jetbrains.rider;
-			rider-icons = prev.runCommand "rider-icons" {} ''
-				mkdir -p $out/share
-				ln -s ${pkgsGit.jetbrains.rider}/share/icons $out/share/icons
-			'';
-		};
 
 		beauty-soline = final.callPackage ./_merge-icons.nix
 		{

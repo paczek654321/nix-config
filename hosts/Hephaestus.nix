@@ -51,7 +51,8 @@
 	my.unreal-engine =
 	{
 		enable = true;
-		IDE.rider = true;
 		enginePath = "/home/paczek/data/appdata/UnrealEngine/Linux_Unreal_Engine_5.7.4";
 	};
+
+	my.rider.enable = true;
 }
