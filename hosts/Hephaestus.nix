@@ -43,6 +43,8 @@
 			destination = "/home/paczek/Unity/Hub/Editor";
 		}
 	];
+	
+	environment.systemPackages = with pkgs; [ deadlock-mod-manager ];
 
 	my.vscodium.settings.workbench.colorTheme = "Sweet Dracula Monokai";
 
