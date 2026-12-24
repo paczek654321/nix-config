@@ -72,6 +72,12 @@ lib.mkIf config.my.rider.enable
 			destination = "/home/paczek/.config/JetBrains";
 		}
 	];
+
+	my.rider.wrappers =
+	[{
+		name = "Rider (Steam FHS)";
+		wrapper = "${pkgs.steam-run}/bin/steam-run";
+	}];
 };
 
 }
