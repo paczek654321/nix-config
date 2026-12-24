@@ -27,23 +27,35 @@ options.my.rider =
 		default = [ ];
 		description = "Wrappers for Rider which will be exposed as actions in the desktop file";
 	};
+	defaultWrapper = lib.mkOption
+	{
+		type = lib.types.str;
+		default = "";
+	};
 };
 
 config =
 let
+	cfg = config.my.rider;
+	
 	rider = pkgsRider.rider;
 
-	wrappers = config.my.rider.wrappers;
+	wrappers = cfg.wrappers;
 	wrapperNames = map (wrappers: wrappers.name) wrappers;
 
 	desktopFile = pkgs.runCommand "rider" { } (builtins.replaceStrings ["\t"] [""]
 	''
 		applications="$out/share/applications"
+		targetFile="$applications/rider.desktop"
 		
 		mkdir -p "$applications"
 		
-		cat "${rider}/share/applications/rider.desktop" > "$applications/rider.desktop"
-		cat >> "$applications/rider.desktop" <<EOF
+		cat "${rider}/share/applications/rider.desktop" > "$targetFile"
+
+		sed -i '/^Exec=/d' "$targetFile"
+
+		cat >> "$targetFile" <<EOF
+		Exec=${cfg.defaultWrapper} rider
 		Actions=${lib.concatStringsSep ";" wrapperNames}
 		${lib.concatMapStringsSep "\n" (action:
 		''
@@ -54,7 +66,7 @@ let
 		EOF
 	'');
 in
-lib.mkIf config.my.rider.enable
+lib.mkIf cfg.enable
 {
 	environment.systemPackages =
 	[
@@ -72,12 +84,6 @@ lib.mkIf config.my.rider.enable
 			destination = "/home/paczek/.config/JetBrains";
 		}
 	];
-
-	my.rider.wrappers =
-	[{
-		name = "Rider (Steam FHS)";
-		wrapper = "${pkgs.steam-run}/bin/steam-run";
-	}];
 };
 
 }

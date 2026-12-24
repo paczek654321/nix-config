@@ -57,6 +57,7 @@
 	my.rider =
 	{
 		enable = true;
+		defaultWrapper = "${pkgs.steam-run}/bin/steam-run";
 		ai =
 		{
 			enable = true;
