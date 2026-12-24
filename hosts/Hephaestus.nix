@@ -54,5 +54,14 @@
 		enginePath = "/home/paczek/data/appdata/UnrealEngine/Linux_Unreal_Engine_5.7.4";
 	};
 
-	my.rider.enable = true;
+	my.rider =
+	{
+		enable = true;
+		ai =
+		{
+			enable = true;
+			contextTokens = 32000;
+			ollamaPackage = pkgs.ollama-rocm;
+		};
+	};
 }
