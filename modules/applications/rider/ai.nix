@@ -28,6 +28,13 @@ config = lib.mkIf (config.my.rider.enable && cfg.enable)
 		};
 	};
 
+	systemd.services.ollama =
+	{
+		wantedBy = lib.mkForce [ "graphical.target" ];
+		requires = [ "graphical.target" ];
+		after = [ "graphical.target" ];
+	};
+
 	home-manager.users.${config.my.user.username}.programs.opencode =
 	{
 		enable = true;
