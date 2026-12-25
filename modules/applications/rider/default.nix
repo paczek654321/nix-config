@@ -81,7 +81,7 @@ lib.mkIf cfg.enable
 	[
 		{
 			source = "/data/appdata/JetBrains";
-			destination = "/home/paczek/.config/JetBrains";
+			destination = "/home/${config.my.user.username}/.config/JetBrains";
 		}
 	];
 };
